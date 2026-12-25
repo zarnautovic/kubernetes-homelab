@@ -80,11 +80,9 @@ spec:
                 secretKeyRef:
                   name: plex-secrets
                   key: ADVERTISE_IP
-            - name: ALLOWED_NETWORKS
-              valueFrom:
-                secretKeyRef:
-                  name: plex-secrets
-                  key: ALLOWED_NETWORKS
+            # No ALLOWED_NETWORKS: the image writes it into Preferences.xml on every
+            # start, and with eTP Cluster SNAT makes internet clients look like LAN,
+            # so they got in without a login (seen 2026-12-25).
             - name: PLEX_UID
               value: "3000"
             - name: PLEX_GID
