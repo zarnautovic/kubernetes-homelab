@@ -53,7 +53,9 @@ spec:
               runAsNonRoot: true
               fsGroup: 3001
               fsGroupChangePolicy: OnRootMismatch
-            # hades was at 93 % CPU with server + postgres + valkey on it
+            # hades is the only node the NAS still lets mount main-pool/photos: the other
+            # two got new DHCP addresses (.143 -> .57, .135 -> .212, seen 2026-12-25).
+            # Back to talos-pv0-ntu once the TrueNAS export allows them.
             affinity:
               nodeAffinity:
                 preferredDuringSchedulingIgnoredDuringExecution:
@@ -63,7 +65,7 @@ spec:
                         - key: kubernetes.io/hostname
                           operator: In
                           values:
-                            - talos-pv0-ntu
+                            - talos-node-hades
           containers:
             main:
               env:
