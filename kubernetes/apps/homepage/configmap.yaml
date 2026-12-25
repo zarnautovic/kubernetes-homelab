@@ -97,7 +97,7 @@ data:
     - Media:
         - Plex:
             icon: plex.svg
-            href: "https://plex.zlayahome.ovh"
+            href: "https://plex.zlayahome.ovh/web"
             widget:
               type: plex
               url: http://plex.plex.svc.cluster.local:32400
