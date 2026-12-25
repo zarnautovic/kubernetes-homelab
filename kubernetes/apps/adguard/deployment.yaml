@@ -36,7 +36,7 @@ spec:
           tolerationSeconds: 30
       containers:
         - name: adguard
-          image: adguard/adguardhome:v0.107.79@sha256:aba9e3bf0613be3ba3755e1fc311b126e2c24bec25e18b6483894a88283074f0
+          image: adguard/adguardhome:v1.0.3@sha256:3b4649c9b1488ba0f4aca57c9a054bf70af1d712d34accd061c7d6fb7e450eb5
           args:
             - --no-check-update
             - -c
