@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: vikunja
-          image: vikunja/vikunja:2.7.1
+          image: vikunja/vikunja:2.9.1
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
