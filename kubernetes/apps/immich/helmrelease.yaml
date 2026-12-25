@@ -39,8 +39,8 @@ spec:
           containers:
             main:
               image:
-                # Chart 0.13.2 pins an older 9.1 digest; 9.1.3-alpine = security fix GHSA-f4q9-j22m-xqq9 (2026-11-01).
-                tag: 9.1.3-alpine@sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b
+                # Chart 0.13.2 pins an older 9.1 digest; 9.1.5-alpine = security fixes CVE-2026-125939..125947 (2026-12-25).
+                tag: 9.1.5-alpine@sha256:c2047d12bffb8c00e1aafbb2b64322250bc3ca09a3da7e0cb740d678969e94bc
 
     server:
       controllers:
@@ -53,9 +53,7 @@ spec:
               runAsNonRoot: true
               fsGroup: 3001
               fsGroupChangePolicy: OnRootMismatch
-            # hades is the only node the NAS still lets mount main-pool/photos: the other
-            # two got new DHCP addresses (.143 -> .57, .135 -> .212, seen 2026-12-25).
-            # Back to talos-pv0-ntu once the TrueNAS export allows them.
+            # hades was at 93 % CPU with server + postgres + valkey on it
             affinity:
               nodeAffinity:
                 preferredDuringSchedulingIgnoredDuringExecution:
@@ -65,7 +63,7 @@ spec:
                         - key: kubernetes.io/hostname
                           operator: In
                           values:
-                            - talos-node-hades
+                            - talos-pv0-ntu
           containers:
             main:
               env:
