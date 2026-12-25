@@ -41,7 +41,7 @@ spec:
       # The chart waits for the database only when it bundles one.
       initContainers:
         - name: wait-for-db
-          image: postgres:18.6-alpine
+          image: postgres:18.7-alpine
           command: ["sh", "-c", "until pg_isready -h sparkyfitness-postgres -p 5432; do echo waiting for postgres; sleep 2; done"]
           securityContext:
             runAsUser: 70
