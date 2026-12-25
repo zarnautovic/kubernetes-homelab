@@ -33,8 +33,10 @@ spec:
                   mountPath: /config
           containers:
             - name: recyclarr
-              image: ghcr.io/recyclarr/recyclarr:8.8.1
-              command: ["recyclarr", "sync"]
+              image: ghcr.io/recyclarr/recyclarr:9.2.0
+              # args, not command: v9 is a server and the CLI runs through it; the
+              # image entrypoint runs one command and exits when given arguments.
+              args: ["recyclarr", "sync"]
               env:
                 - name: TZ
                   value: Europe/Zagreb
