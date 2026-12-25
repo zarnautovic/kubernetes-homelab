@@ -22,7 +22,7 @@ spec:
         containers:
           main:
             image:
-              tag: v3.3.5
+              tag: v3.4.3
             env:
               TZ: Europe/Zagreb
 
